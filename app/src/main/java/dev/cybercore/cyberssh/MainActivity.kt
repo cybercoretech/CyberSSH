@@ -1,6 +1,7 @@
 package dev.cybercore.cyberssh
 
 import android.os.Bundle
+import androidx.core.content.edit
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -214,11 +215,11 @@ private fun CyberSSHApp() {
             Screen.CONNECT -> ConnectScreen(
                 modifier = Modifier.padding(padding),
                 host = host,
-                onHost = { host = it; endpointPreferences.edit().putString("host", it).apply() },
+                onHost = { host = it; endpointPreferences.edit { putString("host", it) } },
                 username = username,
-                onUsername = { username = it; endpointPreferences.edit().putString("username", it).apply() },
+                onUsername = { username = it; endpointPreferences.edit { putString("username", it) } },
                 port = port,
-                onPort = { port = it.filter(Char::isDigit).take(5); endpointPreferences.edit().putString("port", port).apply() },
+                onPort = { port = it.filter(Char::isDigit).take(5); endpointPreferences.edit { putString("port", port) } },
                 notice = notice,
                 onConnect = {
                     val validation = when {

@@ -1,6 +1,7 @@
 package dev.cybercore.cyberssh
 
 import android.content.Context
+import androidx.core.content.edit
 import org.apache.sshd.client.SshClient
 import org.apache.sshd.client.channel.ClientChannel
 import org.apache.sshd.client.session.ClientSession
@@ -35,7 +36,7 @@ internal class SshConnectionManager(context: Context) {
     }
 
     fun trustFingerprint(host: String, port: Int, fingerprint: String) {
-        knownHosts.edit().putString(hostKey(host, port), fingerprint).apply()
+        knownHosts.edit { putString(hostKey(host, port), fingerprint) }
     }
 
     fun connect(
