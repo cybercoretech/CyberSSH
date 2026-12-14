@@ -156,6 +156,7 @@ private fun CyberSSHApp() {
                     notice = "First contact: compare this fingerprint with your server administrator before trusting it. No password has been sent."
                 }
             } catch (failure: Throwable) {
+                android.util.Log.e("CyberSSH", "host-key probe failed", failure)
                 notice = "Could not verify server identity: ${failure.message ?: failure.javaClass.simpleName}"
             } finally {
                 if (connectWith == null) authBusy = false
@@ -344,7 +345,7 @@ private fun Dashboard(modifier: Modifier, onNewConnection: () -> Unit, onOpenAss
                     Eyebrow("LOCAL CONTROL PLANE / READY")
                 }
                 Text("Your remote\nworkspace.", fontWeight = FontWeight.Bold, fontSize = 30.sp, lineHeight = 34.sp, color = Color.White)
-                Text("A secure SSH cockpit with a full terminal and an AI command co-pilot you stay in control of.", color = Muted, fontSize = 14.sp, lineHeight = 20.sp)
+                Text("A secure SSH client: check the server's host key before your password is sent, then work in a remote shell.", color = Muted, fontSize = 14.sp, lineHeight = 20.sp)
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                     ActionButton(label = "NEW CONNECTION", onClick = onNewConnection, modifier = Modifier.weight(1f), icon = { Icon(Icons.Outlined.Add, null, modifier = Modifier.size(16.dp)) })
                     IconButton(
@@ -360,13 +361,13 @@ private fun Dashboard(modifier: Modifier, onNewConnection: () -> Unit, onOpenAss
         SectionTitle("SAVED CONNECTIONS", "0 NODES")
         EmptyState(onNewConnection)
 
-        SectionTitle("COMMAND CO-PILOT", "OPTIONAL")
+        SectionTitle("COMMAND CO-PILOT", "PLANNED")
         Card(colors = CardDefaults.cardColors(containerColor = SurfaceRaised), shape = RoundedCornerShape(14.dp)) {
             Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
                 Icon(Icons.Outlined.Lock, null, tint = Green, modifier = Modifier.size(20.dp))
                 Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     Text("You review. You run.", color = Color.White, fontWeight = FontWeight.SemiBold)
-                    Text("AI suggestions will be shown as plain commands with explanations and risk labels. Nothing executes without your tap.", color = Muted, fontSize = 12.sp, lineHeight = 17.sp)
+                    Text("Not built yet. When it is, AI suggestions will be shown as plain commands with explanations and risk labels, and nothing will run without your tap.", color = Muted, fontSize = 12.sp, lineHeight = 17.sp)
                 }
             }
         }
