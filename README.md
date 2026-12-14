@@ -9,7 +9,7 @@ CyberSSH is Cybercore's Android-first SSH workspace: a focused host manager, int
 CyberSSH now connects to SSH servers with Apache MINA SSHD using password authentication, verifies and pins host keys, and opens a remote PTY shell. The current terminal is a line-oriented remote shell view; full-screen terminal applications, resize signaling, key-based authentication, saved connection profiles, SFTP, and AI integration remain planned. The app never starts a local shell and labels only the remote channel as a session.
 
 > [!NOTE]
-> **Early access.** 0.2.0 is the first signed release: password login only, and the terminal is a line-oriented shell view. Keep another way into your servers.
+> **Early access.** Password login only, and the terminal is a line-oriented shell view. Keep another way into your servers. On first contact the app shows the server's host-key fingerprint in OpenSSH format (as `ssh-keygen -lf` prints it).
 
 ## 🧰 Stack
 
