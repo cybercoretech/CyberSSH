@@ -24,4 +24,4 @@ CyberSSH is an Android app built around SSH operations rather than a generic loc
 
 ## Platform boundary
 
-Compose and domain models can later be shared with desktop. The current Termux terminal view is Android-specific, so terminal rendering and input remain behind an interface rather than leaking Android classes into shared modules. Desktop can adopt a native terminal implementation independently.
+Compose and domain models can later be shared with desktop. An Android terminal view (such as Termux's) would be Android-specific, so terminal rendering and input remain behind an interface rather than leaking Android classes into shared modules. Desktop can adopt a native terminal implementation independently.

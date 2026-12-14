@@ -3,7 +3,6 @@
 This project depends on third-party software. Their names and licenses remain with their respective authors.
 
 - **Apache MINA SSHD** — Apache License 2.0. https://mina.apache.org/sshd-project/
-- **Termux terminal-view and terminal-emulator** — Apache License 2.0 for the libraries. https://github.com/termux/termux-app/blob/master/LICENSE.md
 - **AndroidX / Jetpack Compose** — Apache License 2.0. https://developer.android.com/jetpack/androidx
 - **Kotlin** — Apache License 2.0. https://kotlinlang.org/
 - **Guava `listenablefuture` compatibility artifact** — Apache License 2.0. https://github.com/google/guava

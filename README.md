@@ -6,19 +6,29 @@ CyberSSH is Cybercore's Android-first SSH workspace: a focused host manager, int
 
 ## 🧭 Current build
 
-CyberSSH now connects to SSH servers with Apache MINA SSHD using password authentication, verifies and pins host keys, and opens a remote PTY shell. The current terminal is a line-oriented remote shell view; full-screen terminal applications, resize signaling, key-based authentication, saved connection profiles, SFTP, and AI integration remain planned. Termux's emulator libraries are included for a later terminal-rendering adapter; the app never starts a local shell and labels only the remote channel as a session.
+CyberSSH now connects to SSH servers with Apache MINA SSHD using password authentication, verifies and pins host keys, and opens a remote PTY shell. The current terminal is a line-oriented remote shell view; full-screen terminal applications, resize signaling, key-based authentication, saved connection profiles, SFTP, and AI integration remain planned. The app never starts a local shell and labels only the remote channel as a session.
+
+> [!NOTE]
+> **Early access.** 0.2.0 is the first signed release: password login only, and the terminal is a line-oriented shell view. Keep another way into your servers.
 
 ## 🧰 Stack
 
 - Kotlin + Jetpack Compose for Android UI
 - Apache MINA SSHD for SSH transport and SFTP
-- Termux `terminal-view` and `terminal-emulator` for terminal behavior
+- A full terminal renderer (Termux's `terminal-view`/`terminal-emulator` or similar), planned; the libraries are left out until the adapter uses them
 - Android Keystore-backed encryption for saved secrets (planned)
 - Optional AI providers behind an explicit, user-configured interface (planned)
 
 ## 🎨 Identity
 
 The selected mark is **06 / Blacksite Console**: a hardened terminal hatch with graphite titanium, signal cyan, and a lime command cursor. The vector master, PNG, multi-size ICO, Android adaptive icon, and ten-option identity board live in [`brand/`](brand/).
+
+## 📲 Install
+
+- **F-Droid:** add the [Cybercore F-Droid repository](https://cybercoretech.github.io/fdroid/) and install CyberSSH; updates arrive automatically.
+- **GitHub:** download `cyberssh.apk` from [Releases](https://github.com/cybercoretech/CyberSSH/releases/latest) and check it with its `.sha256`. Add `https://github.com/cybercoretech/CyberSSH` to Obtainium for updates.
+
+Releases are signed on the maintainer's machine with CyberSSH's own key; the signing-certificate SHA-256 is in each release's notes.
 
 ## 🏗️ Build
 
@@ -59,14 +69,14 @@ The project site includes a copyable curl command that downloads the installer s
 
 Known host fingerprints are stored in app-private preferences, keyed by host and port. A changed key is rejected. Password authentication is currently supported; private-key authentication is not yet available in this release.
 
-### 📦 Local release build
+### 📦 Release build
 
 ```sh
 ./gradlew assembleRelease
 ```
 
-The APK is produced at `app/build/outputs/apk/release/app-release-unsigned.apk` unless a local signing configuration is supplied. Do not distribute a locally debug-signed APK as a public release; configure a dedicated signing key for distribution.
+Without signing settings this writes `app/build/outputs/apk/release/app-release-unsigned.apk`. Maintainers publish with `tools/release.sh X.Y.Z`, which runs the tests and lint, signs with the release key from `CYBERSSH_RELEASE_*` environment variables (never stored in the repo), checks the certificate and version, then tags and creates the GitHub release.
 
 ## 📄 Licensing
 
-CyberSSH is licensed under Apache-2.0; see [LICENSE](LICENSE). Apache MINA SSHD is Apache-2.0. Termux's terminal libraries are Apache-2.0; see upstream notices and retain attribution when distributing. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+CyberSSH is licensed under Apache-2.0; see [LICENSE](LICENSE). Apache MINA SSHD is Apache-2.0. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

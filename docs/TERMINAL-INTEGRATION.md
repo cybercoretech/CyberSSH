@@ -1,6 +1,6 @@
 # 🖥️ Termux Terminal Integration Spike
 
-CyberSSH uses Termux's `terminal-view` and `terminal-emulator` libraries for the Android terminal experience. Upstream publishes them through JitPack; `terminal-view` depends on the emulator, so the app declares both explicitly to make the choice clear.
+CyberSSH plans to use Termux's `terminal-view` and `terminal-emulator` libraries for the Android terminal experience. Upstream publishes them through JitPack; `terminal-view` depends on the emulator, so both would be declared explicitly. They are **not** in the build until the adapter below exists: shipping them unused added native code (`libtermux.so`, not 16 KB-page aligned) and a JitPack dependency for nothing.
 
 ## Important API boundary
 
